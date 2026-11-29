@@ -20,7 +20,9 @@
     }
 
     a:not(.no-styling) {
-        @apply relative bg-none link font-medium text-[var(--primary)]
+        /* 这里原本是 @apply ... link ...，但 link 是 main.css 里定义的自定义类，
+           跨文件 @apply 依赖 CSS 处理顺序，会让构建偶发失败。改成等价的工具类。 */
+        @apply relative bg-none transition rounded-md p-1 -m-1 font-medium text-[var(--primary)]
         underline decoration-[var(--link-underline)] decoration-1 decoration-dashed underline-offset-4;
         box-decoration-break: clone;
         -webkit-box-decoration-break: clone;
