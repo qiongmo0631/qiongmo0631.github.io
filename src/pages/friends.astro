@@ -1,0 +1,54 @@
+---
+import MainGridLayout from "@layouts/MainGridLayout.astro";
+import { friends } from "../data/friends";
+
+const title = "友链";
+const description = "一起打 CTF 的队友们的博客";
+---
+
+<MainGridLayout title={title} description={description}>
+    <div class="flex w-full rounded-[var(--radius-large)] overflow-hidden relative min-h-32">
+        <div class="card-base z-10 px-6 md:px-9 py-6 relative w-full">
+            <div class="text-2xl font-bold text-[var(--primary)] mb-2">{title}</div>
+            <div class="text-sm text-75 mb-6">{description}</div>
+
+            {
+                friends.length === 0 ? (
+                    <div class="text-75 text-sm py-10 text-center">
+                        还没有添加友链。
+                    </div>
+                ) : (
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                        {friends.map((f) => (
+                            <a
+                                href={f.url}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                class="flex items-center gap-3 p-3 rounded-xl bg-[var(--btn-regular-bg)] hover:bg-[var(--btn-regular-bg-hover)] transition active:scale-[0.98]"
+                            >
+                                {f.avatar ? (
+                                    <img
+                                        src={f.avatar}
+                                        alt={f.name}
+                                        loading="lazy"
+                                        class="w-11 h-11 rounded-full object-cover shrink-0"
+                                    />
+                                ) : (
+                                    <div class="w-11 h-11 rounded-full bg-[var(--btn-regular-bg-hover)] flex items-center justify-center shrink-0 font-bold text-[var(--primary)]">
+                                        {f.name.slice(0, 1)}
+                                    </div>
+                                )}
+                                <div class="min-w-0">
+                                    <div class="font-bold truncate">{f.name}</div>
+                                    {f.description && (
+                                        <div class="text-xs text-75 truncate">{f.description}</div>
+                                    )}
+                                </div>
+                            </a>
+                        ))}
+                    </div>
+                )
+            }
+        </div>
+    </div>
+</MainGridLayout>
