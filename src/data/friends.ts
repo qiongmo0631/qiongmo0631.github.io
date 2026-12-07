@@ -32,4 +32,10 @@ export const friends: FriendLink[] = [
 		avatar: "/friends/thegolden.jpg",
 		description: "web 手",
 	},
+	{
+		name: "UtMoon",
+		url: "https://moonlit-ctf.deed.page/",
+		avatar: "/friends/utmoon.jpg",
+		description: "pwn 手",
+	},
 ];
