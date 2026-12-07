@@ -26,4 +26,10 @@ export const friends: FriendLink[] = [
 		avatar: "/friends/shalowtar.jpg",
 		description: "逆向手",
 	},
+	{
+		name: "TheGolden",
+		url: "https://the-g0lden.top",
+		avatar: "/friends/thegolden.jpg",
+		description: "web 手",
+	},
 ];
