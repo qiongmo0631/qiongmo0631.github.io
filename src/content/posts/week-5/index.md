@@ -4,6 +4,7 @@ published: 2026-12-13
 description: "PHP 反序列化：序列化格式、public/protected/private 的差异，以及魔术方法的调用顺序。"
 image: 'cover.jpg'
 tags: [CTF, PHP, 反序列化, 周报]
+direction: ["Web"]
 category: 周报
 draft: false
 lang: ''

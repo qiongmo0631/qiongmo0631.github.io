@@ -4,6 +4,7 @@ published: 2026-11-29
 description: "关键字只替换一次？用双写绕过过滤，从判断列数一路打到 flag。"
 image: 'cover.jpg'
 tags: [CTF, SQL注入, 做题记录]
+direction: ["Web"]
 category: 做题记录
 draft: false
 lang: ''

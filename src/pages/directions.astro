@@ -1,0 +1,74 @@
+---
+import MainGridLayout from "@layouts/MainGridLayout.astro";
+import { getSortedPostsList } from "../utils/content-utils";
+import { getPostUrlBySlug } from "../utils/url-utils";
+
+const title = "方向";
+const description = "按 CTF 方向整理的文章索引";
+
+const posts = await getSortedPostsList();
+
+// 方向的展示顺序；没列到的新方向会排在后面按字母序补上
+const ORDER = ["Web", "Pwn", "Reverse", "Crypto", "Misc"];
+
+const groups = new Map<string, typeof posts>();
+for (const post of posts) {
+	const dirs = post.data.direction?.length ? post.data.direction : ["未分类"];
+	for (const dir of dirs) {
+		if (!groups.has(dir)) groups.set(dir, []);
+		groups.get(dir)!.push(post);
+	}
+}
+
+const sortedDirs = [...groups.keys()].sort((a, b) => {
+	const ia = ORDER.indexOf(a);
+	const ib = ORDER.indexOf(b);
+	if (ia === -1 && ib === -1) return a.localeCompare(b, "zh-CN");
+	if (ia === -1) return 1;
+	if (ib === -1) return -1;
+	return ia - ib;
+});
+---
+
+<MainGridLayout title={title} description={description}>
+    <div class="flex flex-col gap-4">
+        <div class="card-base px-6 md:px-9 py-6">
+            <div class="text-2xl font-bold text-[var(--primary)] mb-2">{title}</div>
+            <div class="text-sm text-75">{description}</div>
+        </div>
+
+        {
+            sortedDirs.map((dir) => (
+                <div class="card-base px-6 md:px-9 py-6">
+                    <div class="flex items-baseline gap-3 mb-4">
+                        <div class="text-xl font-bold text-[var(--primary)]">{dir}</div>
+                        <div class="text-sm text-50">{groups.get(dir)!.length} 篇</div>
+                    </div>
+                    <div class="flex flex-col gap-1">
+                        {groups.get(dir)!.map((post) => (
+                            <a
+                                href={getPostUrlBySlug(post.slug)}
+                                class="group flex items-baseline justify-between gap-4 rounded-lg px-3 py-2 transition bg-[var(--btn-regular-bg)] hover:bg-[var(--btn-regular-bg-hover)] active:scale-[0.99]"
+                            >
+                                <span class="font-medium truncate group-hover:text-[var(--primary)] transition">
+                                    {post.data.title}
+                                </span>
+                                <span class="text-xs text-50 shrink-0 tabular-nums">
+                                    {post.data.published.toISOString().slice(0, 10)}
+                                </span>
+                            </a>
+                        ))}
+                    </div>
+                </div>
+            ))
+        }
+
+        {
+            posts.length === 0 && (
+                <div class="card-base px-6 py-10 text-center text-75 text-sm">
+                    还没有文章。
+                </div>
+            )
+        }
+    </div>
+</MainGridLayout>

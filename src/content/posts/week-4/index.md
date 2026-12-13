@@ -4,6 +4,7 @@ published: 2026-12-06
 description: "文件包含漏洞与 RCE 的完整梳理，顺便给自己搭了个本地靶场。"
 image: 'cover.jpg'
 tags: [CTF, 文件包含, RCE, 周报]
+direction: ["Web"]
 category: 周报
 draft: false
 lang: ''

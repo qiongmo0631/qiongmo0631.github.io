@@ -4,6 +4,7 @@ published: 2026-11-29
 description: "SQL 注入的五种类型逐条拆解：联合查询、布尔盲注、时间盲注、报错注入、堆叠注入。"
 image: 'cover.jpg'
 tags: [CTF, SQL注入, Web, 周报]
+direction: ["Web"]
 category: 周报
 draft: false
 lang: ''

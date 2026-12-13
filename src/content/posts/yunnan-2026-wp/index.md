@@ -4,6 +4,7 @@ published: 2026-12-05
 description: "Misc 的 login_ghost 与 Crypto 的 encoding_ladder 两道题的解出记录。"
 image: 'cover.jpg'
 tags: [CTF, Misc, Crypto, WP]
+direction: ["Misc", "Crypto"]
 category: 做题记录
 draft: false
 lang: ''

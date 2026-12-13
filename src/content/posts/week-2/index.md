@@ -4,6 +4,7 @@ published: 2026-11-22
 description: XSS 三种类型的原理与绕过姿势，复现 spark CTF 中借 Jinja2 SSTI 逃逸沙箱的题目。
 image: 'cover.jpg'
 tags: [CTF, XSS, SSTI, 周报]
+direction: ["Web"]
 category: 周报
 draft: false
 lang: ''

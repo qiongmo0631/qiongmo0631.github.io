@@ -43,6 +43,10 @@ export const navBarConfig: NavBarConfig = {
 	links: [
 		LinkPreset.Home,
 		LinkPreset.Archive,
+		{
+			name: "方向",
+			url: "/directions/",
+		},
 		LinkPreset.About,
 		{
 			name: "友链",
