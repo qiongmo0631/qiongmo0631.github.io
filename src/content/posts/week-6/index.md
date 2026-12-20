@@ -274,7 +274,7 @@ echo urlencode(serialize($b));
 
 #### 例题2
 
-```php+HTML
+```php
 <?php
 highlight_file(__FILE__);
 class Hello
